@@ -1,0 +1,32 @@
+name: century-commercial-frontend
+
+services:
+  ttp-web:
+    container_name: century-commercial-frontend
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_PATH: ${NEXT_PUBLIC_PATH}
+        BASEPATH_PREFIX: ${BASEPATH_PREFIX}
+        ASSET_PREFIX: ${ASSET_PREFIX}
+        API_DOMAIN_NAME: ${API_DOMAIN_NAME}
+        REDIS_URL: ${REDIS_URL}
+
+    env_file:
+      - .env
+
+    volumes:
+      - ./public:/app/public
+
+    environment:
+      NODE_ENV: production
+      PORT: 2987
+      HOSTNAME: "0.0.0.0"
+
+    ports:
+      - "2987:2987"
+
+    command: node server.js
+    restart: unless-stopped

@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary: #B22942;
+  --primary_hover: #876C63;
+  --secondary: #BDCACB;
+  --secondary_hover: #AAB5B6;
+  --text: #96796E;
+  --text_light: #ADA4A1;
+  --accent: #000000;
+  --border: #E3DCD9;
+  --background: #FFFFFF;
+  --background_light: #F6F1EA;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-background: var(--primary);
+  --color-foreground: var(--text);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-corporate-s-light: var(--font-corporate-s-light);
+  --font-corporate-s-regular: var(--font-corporate-s-regular);
+  --font-corporate-s-bold: var(--font-corporate-s-bold);
+  --font-corporate-s-extra-bold: var(--font-corporate-s-extra-bold);
+  --font-corporate-s-demi: var(--font-corporate-s-demi);
+  --font-corporate-s-medium: var(--font-corporate-s-medium);
+  --font-corporate-s-bold-italic: var(--font-corporate-s-bold-italic);
+  --font-corporate-s-demi-italic: var(--font-corporate-s-demi-italic);
+  --font-corporate-s-extra-bold-italic: var(--font-corporate-s-extra-bold-italic);
+  --font-corporate-s-light-italic: var(--font-corporate-s-light-italic);
+  --font-corporate-s-medium-italic: var(--font-corporate-s-medium-italic);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--primary);
+  color: var(--text);
+  font-family: var(--font-corporate-s-light), sans-serif;
+}
+
+.font-corporate-s-light {
+  font-family: var(--font-corporate-s-light);
+}
+
+.font-corporate-s-regular {
+  font-family: var(--font-corporate-s-regular);
+}
+
+.font-corporate-s-bold {
+  font-family: var(--font-corporate-s-bold);
+}
+
+.font-corporate-s-extra-bold {
+  font-family: var(--font-corporate-s-extra-bold);
+}
+
+.font-corporate-s-demi {
+  font-family: var(--font-corporate-s-demi);
+}
+
+.font-corporate-s-medium {
+  font-family: var(--font-corporate-s-medium);
+}
+
+.font-corporate-s-bold-italic {
+  font-family: var(--font-corporate-s-bold-italic);
+}
+
+.font-corporate-s-demi-italic {
+  font-family: var(--font-corporate-s-demi-italic);
+}
+
+.font-corporate-s-extra-bold-italic {
+  font-family: var(--font-corporate-s-extra-bold-italic);
+}
+
+.font-corporate-s-light-italic {
+  font-family: var(--font-corporate-s-light-italic);
+}
+
+.font-corporate-s-medium-italic {
+  font-family: var(--font-corporate-s-medium-italic);
 }
