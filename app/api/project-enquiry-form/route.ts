@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { submitProjectEnquiryForm } from "@/lib/project";
+import { submitProjectEnquiryForm } from "@/lib/portfolio";
 import { checkRateLimit } from "@/lib/rate-limit";
 
 export async function POST(req: NextRequest) {

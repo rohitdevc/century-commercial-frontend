@@ -7,10 +7,11 @@ import WhyUsPage from "@/components/pages/why-us";
 import { generateMetadata as createMetadata } from '@/components/utils/generateMetadata';
 import { getHighlights, getSections } from '@/lib/why-us';
 
+const banner = await getBanner('Why Us');
+
 export async function generateMetadata() {
-  const [meta_data, banner] = await Promise.all([
-    getMetaData("Why Us"),
-    getBanner("Why Us")
+  const [meta_data] = await Promise.all([
+    getMetaData("Why Us")
   ]);
 
   return createMetadata({
@@ -27,6 +28,7 @@ export default async function Page() {
 
   return (
     <WhyUsPage
+    banner={banner}
     highlights={highlights}
     sections={sections}
     />

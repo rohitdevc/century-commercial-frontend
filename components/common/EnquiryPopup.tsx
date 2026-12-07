@@ -38,29 +38,11 @@ export default function EnquiryPopup({
         }
       }}
     >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="enquiry-popup-title"
-        className={`relative my-auto w-full max-w-[900px] bg-white shadow-2xl px-5 py-10 transition-all duration-300 ${isOpen ? "scale-100 opacity-100" : "scale-95 opacity-0"}`}
-      >
-        {/* Popup Header */}
+      <div role="dialog" aria-modal="true" aria-labelledby="enquiry-popup-title" className={`relative my-auto w-full max-w-[900px] bg-white shadow-2xl px-5 py-10 transition-all duration-300 ${isOpen ? "scale-100 opacity-100" : "scale-95 opacity-0"}`}>
         <div className="flex items-center justify-between px-6 py-5">
-          <h2
-            id="enquiry-popup-title"
-            className="text-xl font-normal text-black uppercase mx-auto"
-          >
-            Enquire Now
-          </h2>
+          <h2 className="text-xl font-normal text-black uppercase mx-auto">Enquire Now</h2>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close enquiry form"
-            className="text-3xl leading-none text-black transition hover:opacity-70 cursor-pointer"
-          >
-            &times;
-          </button>
+          <button type="button" onClick={onClose} aria-label="Close enquiry form" className="text-3xl leading-none text-black transition hover:opacity-70 cursor-pointer">&times;</button>
         </div>
 
         <EnquiryFormHTML

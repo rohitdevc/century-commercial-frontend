@@ -9,10 +9,6 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
-import Header from "@/components/common/header";
-import Footer from "@/components/common/footer";
-import EnquiryFormHTML from "@/components/common/enquiry-form";
-
 import { useEffect, useRef, useState } from "react";
 
 import { IoIosArrowDown, IoMdPlay, IoIosArrowRoundBack, IoIosArrowRoundForward } from "react-icons/io";
@@ -31,13 +27,8 @@ export default function ProjectPage({project}: Props) {
     const basePath = process.env.NEXT_PUBLIC_PATH!.replace(/\/$/, "");
 
     return (
-        <>
-        <Header />
         <main>
 
         </main>
-        <EnquiryFormHTML />
-        <Footer />
-        </>
     )
 }

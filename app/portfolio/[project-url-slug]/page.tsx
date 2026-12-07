@@ -1,12 +1,20 @@
 import ProjectPage from "@/components/pages/project_detail";
 import { generateMetadata as createMetadata } from '@/components/utils/generateMetadata';
-import { getProject } from '@/lib/portfolio';
+import { getProject, getProjects } from '@/lib/portfolio';
 import { notFound } from "next/navigation";
 
 type PageProps = {
   params: Promise<{
     "project-url-slug": string
   }>
+}
+
+export async function generateStaticParams() {
+    const projects = await getProjects();
+
+    return (projects ?? []).map((project) => ({
+        "project-url-slug": project.project_url_slug,
+    }));
 }
 
 export async function generateMetadata({ params }: PageProps) {

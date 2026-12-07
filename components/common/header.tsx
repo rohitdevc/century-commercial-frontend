@@ -34,7 +34,7 @@ export default function Header() {
 
     return (
         <>
-        <header className="left-0 top-0 z-50 w-full bg-[#B22942]/70 px-4 py-5 text-white md:px-8 lg:px-15 xl:px-20">
+        <header className="fixed left-0 top-0 z-50 w-full bg-[#B22942]/70 px-4 py-5 text-white md:px-8 lg:px-15 xl:px-20">
             <div className="mx-auto flex max-w-[1730px] items-center justify-between">
                 <Link href="/" className="relative block w-32 shrink-0 md:w-40 lg:w-48">
                 <Image

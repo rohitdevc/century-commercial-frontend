@@ -1,9 +1,12 @@
+"use client"
 
 import Image from "next/image";
 import Link from "next/link";
 
 import { FaLinkedin, FaInstagram, FaFacebook, FaYoutube } from "react-icons/fa";
 import { FaXTwitter } from "react-icons/fa6";
+
+import { useEffect, useState } from "react";
 
 const footerNavigation = [
   { label: "Why Us", href: "/why-us/" },
@@ -26,6 +29,12 @@ const footerNavigation = [
 
 export default function Footer() {
     const basePath = process.env.NEXT_PUBLIC_PATH!.replace(/\/$/, "");
+
+    const [year, setYear] = useState<number | null>(null);
+
+    useEffect(() => {
+        setYear(new Date().getFullYear());
+    }, []);
 
     return (
         <footer className="w-full">
@@ -101,7 +110,7 @@ export default function Footer() {
                         ))}
                     </nav>
                     <p className="text-center text-lg text-white lg:text-right">
-                        &copy; {new Date().getFullYear()} by Century Real Estate Holdings Pvt. Ltd.
+                        &copy; {year} by Century Real Estate Holdings Pvt. Ltd.
                         All rights reserved.
                     </p>
                 </div>

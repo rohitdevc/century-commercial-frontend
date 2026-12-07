@@ -2,6 +2,9 @@ import "./globals.css";
 import Script from "next/script";
 import localFont from "next/font/local";
 
+import Header from "@/components/common/header";
+import Footer from "@/components/common/footer";
+
 const corporateSLight = localFont({
   src: "../fonts/CorporateS-Light.otf",
   variable: "--font-corporate-s-light",
@@ -115,7 +118,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           `}
         </Script>
       </head>
-      <body>{children}</body>
+      <body>
+        <Header />
+        {children}
+        <Footer />
+        </body>
     </html>
   );
 }
