@@ -11,7 +11,6 @@ import "swiper/css/pagination";
 
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
-import EnquiryFormHTML from "@/components/common/enquiry-form";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -22,6 +21,7 @@ import nl2br from 'nl2br'
 
 import Link from "next/link";
 import { HomeBlockProps, HomeBlogProps, HomeIntroProps, HomeMilestoneProps, HomeProjectProps } from "@/types/api";
+import EnquirySection from "@/components/common/EnquirySection";
 
 type Props = {
     introduction: HomeIntroProps
@@ -40,7 +40,7 @@ export default function HomePage({introduction, milestones, blocks, projects, bl
         <main>
 
         </main>
-        <EnquiryFormHTML />
+        <EnquirySection />
         <Footer />
         </>
     )

@@ -9,10 +9,12 @@ import { isEmail, isEmpty } from 'validator';
 import Loader from "@/components/utils/loader";
 
 type EnquiryFormHTMLProps = {
-    onClose: () => void;
+    onClose?: () => void;
+    bgColour: string;
+    textColour: string;
 };
 
-export default function EnquiryFormHTML({ onClose }: EnquiryFormHTMLProps) {
+export default function EnquiryFormHTML({ onClose, bgColour, textColour }: EnquiryFormHTMLProps) {
     const basePath = process.env.NEXT_PUBLIC_PATH!.replace(/\/$/, "");
 
     const [showLoader, updateLoader] = useState(false);
@@ -20,7 +22,7 @@ export default function EnquiryFormHTML({ onClose }: EnquiryFormHTMLProps) {
     const [ip, setIp] = useState("");
     const [errors, setErrors] = useState<EnquiryFormErrors>({});
 
-    const inputClass = "w-full border-b border-[#a2203b] bg-white px-1 py-3 text-sm text-black outline-none transition placeholder:text-black resize-none";
+    const inputClass = "w-full border-b border-[#a2203b] bg-white px-1 py-3 text-base outline-none transition resize-none";
 
     const [enquiryForm, setEnquiryForm] = useState<EnquiryForm>({
         enquiry_name: '',
@@ -151,7 +153,9 @@ export default function EnquiryFormHTML({ onClose }: EnquiryFormHTMLProps) {
                 alert(data.result.display_message);
             }
 
-            onClose();
+            if(onClose) {
+                onClose();
+            }
 
             if(!data.result) return false;
           }
@@ -164,16 +168,16 @@ export default function EnquiryFormHTML({ onClose }: EnquiryFormHTMLProps) {
 
     return (
         <>
-        <form className="space-y-4 p-6 sm:p-8" autoComplete="off" onSubmit={enquiryFormSubmit}>
+        <form className="space-y-4" autoComplete="off" onSubmit={enquiryFormSubmit}>
             <div className="relative w-full">
-                <input type="text" name="enquiry_name" placeholder="Name*" onChange={handleEnquiryFormChange} value={enquiryForm.enquiry_name} ref={enquiryNameRef} className={inputClass}  />
+                <input type="text" name="enquiry_name" placeholder="Name*" onChange={handleEnquiryFormChange} value={enquiryForm.enquiry_name} ref={enquiryNameRef} className={inputClass} style={{backgroundColor: bgColour, color: textColour}}  />
                 <div className="text-red h-1">
                     <span className={`text-xs transition-all duration-200 ${errors.enquiry_name ? "opacity-100" : "opacity-0"}`}>{errors.enquiry_name}</span>
                 </div>
             </div>
             
             <div className="relative w-full">
-                <input type="tel" name="enquiry_phone_number" placeholder="Phone*" inputMode="numeric" onChange={handleEnquiryFormChange} value={enquiryForm.enquiry_phone_number} ref={enquiryPhoneNumberRef} className={inputClass} />
+                <input type="tel" name="enquiry_phone_number" placeholder="Phone*" inputMode="numeric" onChange={handleEnquiryFormChange} value={enquiryForm.enquiry_phone_number} ref={enquiryPhoneNumberRef} className={inputClass} style={{backgroundColor: bgColour, color: textColour}} />
                 <span className="w-full absolute left-0 top-8 h-[0.5px]"></span>
                 <div className="text-red h-1">
                     <span className={`text-xs transition-all duration-200 ${errors.enquiry_phone_number ? "opacity-100" : "opacity-0"}`}>{errors.enquiry_phone_number}</span>
@@ -181,14 +185,14 @@ export default function EnquiryFormHTML({ onClose }: EnquiryFormHTMLProps) {
             </div>
             
             <div className="relative w-full">
-                <input type="email" name="enquiry_email_address" placeholder="Email*" onChange={handleEnquiryFormChange} value={enquiryForm.enquiry_email_address} ref={enquiryEmailAddressRef} className={inputClass} />
+                <input type="email" name="enquiry_email_address" placeholder="Email*" onChange={handleEnquiryFormChange} value={enquiryForm.enquiry_email_address} ref={enquiryEmailAddressRef} className={inputClass} style={{backgroundColor: bgColour, color: textColour}} />
                 <span className="w-full absolute left-0 top-8 h-[0.5px]"></span>
                 <div className="text-red h-1">
                     <span className={`text-xs transition-all duration-200 ${errors.enquiry_email_address ? "opacity-100" : "opacity-0"}`}>{errors.enquiry_email_address}</span>
                 </div>
             </div>
             <div className="relative w-full">
-                <textarea name="enquiry_message" placeholder="Message" className={inputClass} onChange={handleEnquiryFormChange} value={enquiryForm.enquiry_message} ref={enquiryMessageRef}></textarea>
+                <textarea name="enquiry_message" placeholder="Message" className={inputClass} onChange={handleEnquiryFormChange} value={enquiryForm.enquiry_message} ref={enquiryMessageRef} style={{backgroundColor: bgColour, color: textColour}}></textarea>
             </div>
             <button type="submit" className={`bg-[#B22942] px-7 py-2 text-sm uppercase tracking-wider text-white transition hover:bg-[#8f1f35] cursor-pointer font-corporate-s-light`}>Submit</button>
         </form>

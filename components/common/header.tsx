@@ -61,18 +61,16 @@ export default function Header() {
 
                 {/* Header Actions */}
                 <div className="flex items-center gap-10">
-                    <button type="button" className="hidden border border-white bg-white px-7 py-1 text-base text-[#B22942] transition-colors hover:bg-transparent hover:text-white md:inline-flex uppercase font-corporate-s-demi cursor-pointer" onClick={() => setIsEnquiryOpen(true)}>Enquire</button>
+                    <button type="button" className="border border-white bg-white px-7 py-1 text-base text-[#B22942] transition-colors hover:bg-transparent hover:text-white md:inline-flex uppercase font-corporate-s-demi cursor-pointer" onClick={() => setIsEnquiryOpen(true)}>Enquire</button>
 
                     <button
                         type="button"
                         onClick={() => setMenuOpen(!menuOpen)}
                         aria-label={menuOpen ? "Close menu" : "Open menu"}
                         aria-expanded={menuOpen}
-                        className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
+                        className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden cursor-pointer"
                     >
-                        <span className={`h-0.5 w-7 bg-white transition-transform ${menuOpen ? "translate-y-2 rotate-45" : ""}`} />
-                        <span className={`h-0.5 w-7 bg-white transition-opacity ${menuOpen ? "opacity-0" : ""}`} />
-                        <span className={`h-0.5 w-7 bg-white transition-transform ${menuOpen ? "-translate-y-2 -rotate-45" : ""}`} />
+                        <BiMenuAltRight size={35} />
                     </button>
 
                     <button type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Open full menu" aria-expanded={menuOpen} className="hidden lg:flex cursor-pointer">

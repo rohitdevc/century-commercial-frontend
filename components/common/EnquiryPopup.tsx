@@ -65,6 +65,8 @@ export default function EnquiryPopup({
 
         <EnquiryFormHTML
         onClose={onClose}
+        bgColour="white"
+        textColour="black"
         />
       </div>
     </div>
