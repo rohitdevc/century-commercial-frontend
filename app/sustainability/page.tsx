@@ -7,11 +7,11 @@ import SustainabilityPage from "@/components/pages/sustainability";
 import { generateMetadata as createMetadata } from '@/components/utils/generateMetadata';
 import { getCollaboratorIntroduction, getCollaborators, getInitiatives, getIntroduction, getPartners } from '@/lib/sustainability';
 
-const banner = await getBanner("Portfolio");
+const banner = await getBanner("Sustainability");
 
 export async function generateMetadata() {
   const [meta_data] = await Promise.all([
-    getMetaData("Portfolio")
+    getMetaData("Sustainability")
   ]);
 
   return createMetadata({

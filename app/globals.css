@@ -79,3 +79,22 @@ body {
 .font-corporate-s-medium-italic {
   font-family: var(--font-corporate-s-medium-italic);
 }
+
+.sustainability-swiper {
+  padding-bottom: 35px !important;
+}
+
+.sustainability-swiper .swiper-pagination {
+  bottom: 0 !important;
+}
+
+.sustainability-swiper .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background: #b22942;
+  opacity: 0.35;
+}
+
+.sustainability-swiper .swiper-pagination-bullet-active {
+  opacity: 1;
+}

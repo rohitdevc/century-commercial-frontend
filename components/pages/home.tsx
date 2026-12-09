@@ -13,6 +13,7 @@ import EnquirySection from "@/components/common/EnquirySection";
 import HeroVideo from "@/components/common/HeroVideo";
 import { FaMapMarkerAlt } from "react-icons/fa";
 import { LiaArrowRightSolid } from "react-icons/lia";
+import Introduction from "@/components/common/Introduction";
 
 type Props = {
     banner: Banner
@@ -31,19 +32,7 @@ export default function HomePage({banner, introduction, milestones, blocks, proj
     return (
         <main>
             <HeroVideo banner={banner} />
-            {
-                introduction && (
-                <section className="w-full bg-white px-5 py-16 sm:px-8 lg:px-16 xl:px-20 lg:py-20">
-                    <div className="mx-auto max-w-[1400px]">
-                        <h1 className="font-corporate-s-bold text-3xl leading-tight text-black sm:text-4xl lg:text-[40px]">
-                            {introduction.introduction_caption}
-                        </h1>
-
-                        <p className="mt-6 font-corporate-s-regular text-base leading-7 text-[#555555] sm:text-lg lg:text-2xl sm:leading-10">{parser(nl2br(introduction.introduction_description))}</p>
-                    </div>
-                </section>
-                )
-            }
+            <Introduction introduction={introduction} />
             {
                 milestones && milestones.length > 0 && (
                 <section className="w-full bg-white px-5 py-16 sm:px-8 lg:px-16 xl:px-20 lg:py-15">
