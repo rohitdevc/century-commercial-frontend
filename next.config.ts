@@ -32,9 +32,9 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   
-  cacheComponents: true,
+  cacheComponents: false,
   
-  partialPrefetching: true,
+  partialPrefetching: false,
   
   turbopack: {
     root: __dirname,

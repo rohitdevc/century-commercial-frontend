@@ -176,7 +176,7 @@ export default function HomePage({banner, introduction, milestones, blocks, proj
 
                                 <div className="mt-5 translate-y-3 opacity-100 transition-all duration-500 ease-out md:translate-y-4 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100">
                                     <Link
-                                    href={`${blog.blog_article_url ? blog.blog_article_url : `/news/${blog.blog_url_slug}`}`}
+                                    href={`${blog.blog_article_url ? blog.blog_article_url : `${basePath}/news/${blog.blog_url_slug}`}`}
                                     target={`${blog.blog_article_url ? '_blank' : ''}`}
                                     rel="noopener noreferrer"
                                     className="inline-flex items-center rounded-[5px] bg-white px-4 py-2 text-[10px] text-black font-corporate-s-light uppercase tracking-[2px] font-semibold">

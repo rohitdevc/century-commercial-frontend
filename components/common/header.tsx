@@ -40,6 +40,7 @@ export default function Header() {
                 <Image
                     src={`${basePath}/images/logo-white.webp`}
                     alt="Century Commercial"
+                    loading="eager"
                     width={207}
                     height={121}
                     className="w-[131px] h-[76px]"

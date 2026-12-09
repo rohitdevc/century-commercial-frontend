@@ -7,14 +7,9 @@ import { Pagination, Autoplay } from "swiper/modules"
 import "swiper/css";
 import "swiper/css/pagination";
 
-import { useEffect, useRef, useState } from "react";
-
-import { IoIosArrowDown, IoMdPlay, IoIosArrowRoundBack, IoIosArrowRoundForward } from "react-icons/io";
-
 import parser from 'html-react-parser'
 import nl2br from 'nl2br'
 
-import Link from "next/link";
 import { Banner, SustainabilityCollaboratorIntroductionProps, SustainabilityCollaboratorProps, SustainabilityInitiativeProps, SustainabilityIntroductionProps, SustainabilityPartnerProps } from "@/types/api";
 
 import Introduction from "@/components/common/Introduction";
@@ -30,8 +25,6 @@ type Props = {
 }
 
 export default function SustainabilityPage({banner, introduction, initiatives, collaborator_introduction, collaborators, partners}: Props) {
-    const basePath = process.env.NEXT_PUBLIC_PATH!.replace(/\/$/, "");
-
     return (
         <main>
             <HeroVideo banner={banner} />

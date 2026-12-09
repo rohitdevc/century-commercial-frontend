@@ -20,11 +20,12 @@ export default function HeroVideo({ banner }: HeroVideoProps) {
                 playsInline
                 preload="auto"
                 controlsList="nodownload"
+                poster={banner.banner_image_url}
                 aria-label="Century Downtown commercial property banner">
                     <source src={banner.banner_video_url} type="video/mp4" />
             </video>
         ) : banner.banner_image_url ? (
-            <Image src={banner.banner_image_url} alt="Century Real Estate" width={1920} height={1080} sizes="100vw" className="block h-screen w-full object-cover" />
+            <Image src={banner.banner_image_url} alt="Century Real Estate" width={1920} height={1080} sizes="100vw" className="block h-screen w-full object-cover" loading="eager" />
         ) : null}
         </section>
     );
