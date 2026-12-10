@@ -9,15 +9,18 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 
-import { IoIosArrowDown, IoMdPlay, IoIosArrowRoundBack, IoIosArrowRoundForward } from "react-icons/io";
+import { FaChevronLeft, FaChevronRight, FaPlus, FaMinus } from "react-icons/fa";
 
 import parser from 'html-react-parser'
 import nl2br from 'nl2br'
 
 import Link from "next/link";
 import { ProjectProps } from "@/types/api";
+import { BsDownload } from "react-icons/bs";
+import EnquiryPropertyFormHTML from "@/components/common/enquiry-property-form";
+import scrollWithOffset from "@/components/utils/scrollWithOffset";
 
 type Props = {
     project: ProjectProps
@@ -26,9 +29,405 @@ type Props = {
 export default function ProjectPage({project}: Props) {
     const basePath = process.env.NEXT_PUBLIC_PATH!.replace(/\/$/, "");
 
-    return (
-        <main>
+    const enquiryForm = useRef<HTMLDivElement>(null);
 
+    const [activeIndex, setActiveIndex] = useState<number | null>(0);
+
+    const toggleFAQ = (index: number) => {
+        setActiveIndex((current) => (current === index ? null : index));
+    };
+
+    return (
+        <main className="bg-white">
+            <section className="w-full overflow-hidden flex h-screen bg-cover bg-no-repeat bg-center" style={{backgroundImage: `url(${project.banner_image_url})`}}>
+                <div className="absolute bottom-0 left-0 right-0 bg-primary-50 text-white p-6 sm:px-12 hidden sm:block bg-[#B22942AD]">
+					<div className="container px-4 sm:px-6 md:px-8 lg:px-10 mx-auto">
+						<div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center sm:text-left font-corporate-s font-light">
+							<div className="text-center">
+								<p className="text-2xl sm:text-3xl leading-[1.55]">{project.project_name}</p>
+								<p className="text-sm">Project Name</p>
+							</div>
+
+							<div className="text-center">
+								<p className="text-2xl sm:text-3xl leading-[1.55]">{project.project_location}</p>
+								<p className="text-sm">Location</p>
+							</div>
+
+							<div className="text-center">
+								<p className="text-2xl sm:text-3xl leading-[1.55]">{project.project_status}</p>
+								<p className="text-sm">Project Status</p>
+							</div>
+						</div>
+					</div>
+				</div>
+                <div className="absolute bottom-0 left-0 right-0 text-white p-0 sm:px-12 block sm:hidden">
+					<div className="px-3 py-4 bg-gradient-to-t from-black to-transparent">
+						<span className="text-[24px] sm:text-3xl font-corporate-s-demi leading-[1.55]">{project.project_name}</span>
+						<p className="text-[16px] font-corporate-s-regular">Project Name</p>
+					</div>
+					<div className="bg-primary/80 py-8">
+						<div className="container px-4 sm:px-6 md:px-8 lg:px-10 mx-auto">
+							<div className="grid grid-cols-2 sm:grid-cols-3 gap-6 text-center sm:text-left font-corporate-s font-light">
+								<div className="text-center">
+									<p className="text-[16px] font-corporate-s-demi sm:text-3xl leading-[1.55]">{project.project_location}</p>
+									<p className="text-[12px] sm:text-sm font-corporate-s-regular">Location</p>
+								</div>
+
+								<div className="sm:text-center">
+									<p className="text-[16px] font-corporate-s-demi sm:text-3xl leading-[1.55]">{project.project_status}</p>
+									<p className="text-[12px] sm:text-sm font-corporate-s-regular">Project Status</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+            </section>
+            <section className="py-10 sm:py-12 md:py-15 px-20">
+                {
+                    project.project_description && (
+                        <div className="flex flex-col gap-5">
+                            <h6 className="font-corporate-s-bold text-[#212529] tracking-[5px] uppercase text-2xl">About the Development</h6>
+                            <div className="text-[#383838] leading-[1.7] text-[15px] sm:text-[24px] font-corporate-s-light sm:font-corporate-s-regular">
+                                <p>{parser(nl2br(project.project_description))}</p>
+                            </div>
+                        </div>
+                )
+                }
+                {
+                    project.project_brochure && (
+                    <button className="group/button relative overflow-hidden bg-primary border-primary backdrop-blur-lg text-white transition-all duration-300 ease-in-out hover:scale-110 hover:shadow-xl hover:shadow-gray-600/50 border w-fit cursor-pointer bg-[#B22942] px-5 py-4 rounded-3xl uppercase mt-5 flex gap-5" onClick={() => scrollWithOffset(enquiryForm)}>
+                        <span className="text-white text-sm">Download Brochure</span>
+                        <BsDownload className="text-white group-hover/button:animate-bounce text-md" />
+                        <div className="absolute inset-0 flex h-full w-full justify-center [transform:skew(-13deg)_translateX(-100%)] group-hover/button:duration-2000 group-hover/button:[transform:skew(-13deg)_translateX(100%)]">
+                            <div className="relative h-full w-10 bg-white/20"></div>
+                        </div>
+                    </button>
+                )
+                }
+			</section>
+            {
+                project.details_data && project.details_data.length > 0 && (
+                <section className="w-full py-10 sm:py-12 md:py-15 px-20 flex flex-col gap-10">
+                    <h6 className="font-corporate-s-bold text-[#212529] tracking-[5px] uppercase text-2xl">Project Details</h6>
+                    <div className="grid grid-cols-2 gap-0 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
+                        {project.details_data.map((detail, key) => (
+                        <div key={key}>
+                            <div className="group relative flex flex-col items-center gap-4 rounded-none p-2 py-8 transition-all duration-300 bg-[#F2F2F2] hover:bg-[#B22942] sm:flex-row sm:rounded-md sm:p-8 ease-in-out hover:scale-110">
+                                <div className="relative flex w-auto shrink-0 items-center justify-center sm:w-[30%]">
+                                    <Image
+                                    src={detail.title_icon}
+                                    alt={detail.title}
+                                    width={70}
+                                    height={70}
+                                    className="block h-[55px] w-[55px] object-contain transition-opacity duration-300 group-hover:hidden sm:h-[65px] sm:w-[65px]"
+                                    />
+                                    <Image
+                                    src={detail.title_white_icon}
+                                    alt={detail.title}
+                                    aria-hidden="true"
+                                    width={70}
+                                    height={70}
+                                    className="hidden h-[55px] w-[55px] object-contain transition-opacity duration-300 group-hover:block sm:h-[65px] sm:w-[65px]"
+                                    />
+                                </div>
+
+                                <div className="flex flex-col items-center justify-center">
+                                    <span className="font-corporate-s-bold text-sm leading-[1.4] text-[#B22942] sm:text-[22px] sm:text-black">
+                                    {detail.value}
+                                    </span>
+
+                                    <span className="mt-1 font-corporate-s-regular text-sm text-black transition-colors duration-300 group-hover:text-white sm:text-base">
+                                    {detail.title}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        ))}
+                    </div>
+                </section>
+            )
+            }
+            {
+                project.highlights_data && project.highlights_data.length > 0 && (
+                <section className="w-full py-10 sm:py-12 md:py-15 px-20 flex flex-col gap-10">
+                    <h6 className="font-corporate-s-bold text-[#212529] tracking-[5px] uppercase text-2xl">Project Highlights, Features & Amenities</h6>
+                    <div className="grid grid-cols-3 gap-2 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
+                        {project.highlights_data.map((highlight, key) => (
+                        <div key={key} className="h-full min-w-0">
+                            <div className="group h-full w-full [perspective:1000px] rounded-md overflow-hidden">
+                                <div className="relative h-full min-h-[125px] w-full transition-transform duration-700 ease-in-out [transform-style:preserve-3d] group-hover:[transform:rotateY(-180deg)] group-focus-within:[transform:rotateY(-180deg)] sm:min-h-[190px]">
+                                    <div className="absolute inset-0 flex h-full flex-col items-center justify-center bg-[#f1f1f1] p-2 [backface-visibility:hidden] sm:p-4">
+                                        <div className="mb-2 flex h-9 items-center justify-center sm:mb-4 sm:h-[50px]">
+                                            <Image
+                                            src={highlight.highlight_icon}
+                                            alt={highlight.highlight_caption}
+                                            aria-hidden="true"
+                                            width={50}
+                                            height={50}
+                                            className="hidden h-9 w-auto max-w-10 object-contain sm:block sm:h-[50px]"
+                                            />
+                                            <Image
+                                            src={highlight.highlight_icon}
+                                            alt={highlight.highlight_caption}
+                                            aria-hidden="true"
+                                            width={50}
+                                            height={50}
+                                            className="block h-6 w-auto max-w-10 object-contain sm:hidden"
+                                            />
+                                        </div>
+
+                                        <p className="text-center font-corporate-s-regular text-[10px] leading-tight text-white sm:text-base sm:text-black">
+                                            {highlight.highlight_caption}
+                                        </p>
+                                    </div>
+
+                                    <div className="absolute inset-0 flex h-full items-center justify-center overflow-hidden bg-cover bg-center p-2 text-center text-white [backface-visibility:hidden] [transform:rotateY(180deg)] sm:p-4"
+                                    style={{
+                                        backgroundImage: `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url("${highlight.highlight_thumbnail}")`,
+                                    }}>
+                                        <p className="font-corporate-s-regular text-xs text-white sm:text-2xl">
+                                            {highlight.highlight_caption}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        ))}
+                    </div>
+                </section>
+            )
+            }
+            {
+                project.gallery_data && project.gallery_data.length > 0 && (
+                <section className="w-full py-10 sm:py-12 md:py-15 flex flex-col gap-10">
+                    <h6 className="font-corporate-s-bold text-[#212529] tracking-[5px] uppercase text-2xl text-center">Gallery</h6>
+                    <div className="relative mt-2 w-full">
+                        <Swiper
+                        modules={[Navigation]}
+                        centeredSlides
+                        slidesPerView={1.8}
+                        spaceBetween={0}
+                        loop
+                        speed={600}
+                        watchSlidesProgress
+                        navigation={{
+                            prevEl: ".project-gallery-prev",
+                            nextEl: ".project-gallery-next",
+                        }}
+                        breakpoints={{
+                            640: {
+                                slidesPerView: 2.2,
+                            },
+                            768: {
+                                slidesPerView: 1.7,
+                            },
+                        }}
+                        className="project-gallery">
+                            {project.gallery_data.map((image, key) => (
+                                <SwiperSlide key={key}>
+                                    <div className="single_slide">
+                                        <div className="group relative h-full w-full overflow-hidden">
+                                        <Image
+                                            src={image.gallery_image}
+                                            alt={image.gallery_caption}
+                                            title={image.gallery_caption}
+                                            fill
+                                            sizes="(max-width: 640px) 100vw, (max-width: 768px) 80vw, 60vw"
+                                            className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                                        />
+                                        <div className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10" />
+                                        </div>
+                                    </div>
+                                </SwiperSlide>
+                            ))}
+                        </Swiper>
+
+                        {/* Previous button */}
+                        <button
+                            type="button"
+                            aria-label="Previous slide"
+                            className="project-gallery-prev absolute left-2 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white text-[#B22942] sm:flex sm:left-8 sm:h-12 sm:w-12 md:left-52">
+                            <FaChevronLeft className="h-5 w-5" />
+                        </button>
+
+                        {/* Next button */}
+                        <button
+                            type="button"
+                            aria-label="Next slide"
+                            className="project-gallery-next absolute right-2 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white text-[#B22942] sm:flex sm:right-8 sm:h-12 sm:w-12 md:right-52">
+                            <FaChevronRight className="h-5 w-5" />
+                        </button>
+                    </div>
+                </section>
+                )
+            }
+            {
+                project.partners_data && project.partners_data.length > 0 && (
+                <section className="w-full py-10 sm:py-12 md:py-15 px-20 flex flex-col gap-10">
+                    <h6 className="font-corporate-s-bold text-[#212529] tracking-[5px] uppercase text-2xl">Our Reputed Partners</h6>
+                    <div className="mx-auto max-w-[1400px]">
+                        <Swiper
+                        modules={[Autoplay]}
+                        slidesPerView={1}
+                        spaceBetween={20}
+                        speed={5000}
+                        loop
+                        allowTouchMove
+                        autoplay={{
+                            delay: 0,
+                            disableOnInteraction: false,
+                            pauseOnMouseEnter: false,
+                        }}
+                        breakpoints={{
+                            640: {
+                            slidesPerView: 2,
+                            },
+                            768: {
+                            slidesPerView: 3,
+                            },
+                            1280: {
+                            slidesPerView: 4,
+                            },
+                        }}
+                        className="sustainability-gallery"
+                        >
+                        {project.partners_data.map((partner, key) => (
+                            <SwiperSlide key={key}>
+                                <div className="relative aspect-[7/2] w-full overflow-hidden">
+                                    <Image
+                                    src={partner.partner_logo}
+                                    alt={partner.partner_name}
+                                    title={partner.partner_name}
+                                    fill
+                                    sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
+                                    className="object-contain"
+                                    />
+                                </div>
+                            </SwiperSlide>
+                        ))}
+                        </Swiper>
+                    </div>
+                </section>
+            )
+            }
+            {
+                project.landmarks_data && project.landmarks_data.length > 0 && (
+                <section className="w-full py-10 sm:py-12 md:py-15 px-20 flex flex-col gap-10">
+                    <h6 className="font-corporate-s-bold text-[#212529] tracking-[5px] uppercase text-2xl">Location</h6>
+                    <div className="bg-white p-0 pt-4 sm:p-6">
+                        <div className="grid grid-cols-1 gap-6 md:grid-cols-[400px_minmax(0,1fr)]">
+                            <div className="relative order-2 w-full max-w-full sm:order-1 flex flex-col gap-5">
+                                <h3 className="sticky top-0 z-10 mb-4 bg-white text-2xl font-corporate-s-regular font-semibold text-black">
+                                    Proximity
+                                </h3>
+
+                                <ul className="m-0 max-h-[270px] space-y-3 overflow-y-auto border-r border-gray-300 pr-4 text-gray-700 sm:max-h-[500px] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-track]:bg-gray-200 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#B22942]">
+                                    {project.landmarks_data.map((landmark, key) => (
+                                    <li key={key} className="flex justify-between gap-4 font-corporate-s-regular text-sm sm:text-lg text-[#6E6E6E] transform-all duration-300 hover:translate-x-1 hover:text-black">
+                                        <span>{landmark.landmark_name}</span>
+                                        <span className="shrink-0">{landmark.landmark_distance}</span>
+                                    </li>
+                                    ))}
+                                </ul>
+                            </div>
+
+                            {
+                                project.project_google_maps_embed_url && (
+                                <div className="relative order-1 max-h-[300px] w-full max-w-full overflow-hidden sm:order-2 sm:max-h-[500px]">
+                                    <iframe
+                                        title={project.project_name}
+                                        src={project.project_google_maps_embed_url}
+                                        width="100%"
+                                        height="500"
+                                        loading="lazy"
+                                        allowFullScreen
+                                        referrerPolicy="no-referrer-when-downgrade"
+                                        className="h-[300px] w-full border-0 sm:h-[500px]"
+                                    />
+                                </div>
+                            )
+                            }
+                        </div>
+                    </div>
+                </section>
+            )
+            }
+            {
+                project.faqs_data && project.faqs_data.length > 0 && (
+                <section className="w-full py-10 sm:py-12 md:py-15 px-20 flex flex-col gap-10">
+                    <h6 className="font-corporate-s-bold text-[#212529] tracking-[5px] uppercase text-2xl">FAQ</h6>
+                    <div>
+                        {project.faqs_data.map((faq, index) => {
+                        const isOpen = activeIndex === index;
+
+                        return (
+                            <div key={index} className="border-b border-black py-5">
+                                <button type="button" onClick={() => toggleFAQ(index)} aria-expanded={isOpen} aria-controls={`faq-answer-${index}`} className="flex w-full cursor-pointer items-center justify-between gap-5 text-left">
+                                    <span className="font-corporate-s-regular text-[15px] text-black sm:text-2xl">{faq.faq_question}</span>
+
+                                    <span className="flex shrink-0 items-center justify-center text-[#B22942]">
+                                    {isOpen ? (
+                                        <FaMinus className="h-4 w-4 sm:h-5 sm:w-5" />
+                                    ) : (
+                                        <FaPlus className="h-4 w-4 sm:h-5 sm:w-5" />
+                                    )}
+                                    </span>
+                                </button>
+
+                                <div aria-hidden={!isOpen} className={`grid transition-all duration-500 ease-in-out ${
+                                    isOpen
+                                        ? "grid-rows-[1fr] opacity-100"
+                                        : "grid-rows-[0fr] opacity-0"
+                                    }`}>
+                                    <div className="overflow-hidden">
+                                        <p className="pt-4 font-corporate-s-regular text-[15px] leading-7 text-[#929295] sm:text-xl sm:text-[#383838]">
+                                            {faq.faq_answer}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        );
+                        })}
+                    </div>
+                </section>
+            )
+            }
+            <section className="w-full overflow-hidden" ref={enquiryForm}>
+                <div className="grid grid-cols-1 lg:grid-cols-2">
+                    <div className="flex w-full flex-col justify-center bg-[#2E080D] px-6 py-12 sm:px-10 lg:px-16 xl:px-24">
+                        <div className="mb-8 animate-[fadeInLeft_0.8s_ease-out]">
+                            <h5 className="text-2xl font-corporate-s-bold uppercase tracking-wide text-white sm:text-2xl">Enquire Now</h5>
+                        </div>
+                        <div className="w-full animate-[fadeInRight_0.8s_ease-out]">
+                            <EnquiryPropertyFormHTML project={project} />
+                            <div className="mt-7 md:hidden">
+                                <a href="tel:+918044334435" className="flex w-full items-center justify-center border border-[#B22942] px-6 py-3 text-sm uppercase tracking-wider text-[#B22942] transition hover:bg-[#B22942] hover:text-white">
+                                    Call Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+    
+                    <div className="relative hidden min-h-[450px] w-full md:block lg:min-h-[600px]">
+                        <div className="relative h-full w-full">
+                            <Image
+                            src={project.project_thumbnail_url}
+                            alt={`${project.project_name}, ${project.project_location}`}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 50vw"
+                            className="object-cover"
+                            />
+    
+                            <div className="absolute bottom-0 left-0 px-6 py-4 bg-black/40 w-full flex items-center gap-5">
+                                <Image src={`${basePath}/images/shot-at-site.webp`} alt="Shot at Site" width={100} height={100} className="w-10 h-10" />
+                                <p className="font-corporate-s-light text-sm text-white sm:text-base">
+                                    {project.project_name}, {project.project_location}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </main>
     )
 }

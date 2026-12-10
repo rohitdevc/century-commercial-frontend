@@ -132,7 +132,7 @@ export default function SustainabilityPage({banner, introduction, initiatives, c
                         >
                         {partners.map((partner, key) => (
                             <SwiperSlide key={key}>
-                                <div className="relative aspect-[5/2] w-full overflow-hidden">
+                                <div className="relative aspect-[7/2] w-full overflow-hidden">
                                     <Image
                                     src={partner.partner_logo_url}
                                     alt={partner.partner_name}

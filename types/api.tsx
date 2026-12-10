@@ -127,6 +127,8 @@ export interface PortfolioTeamProps {
 
 type ProjectDetailProps = {
     title: string;
+    title_icon: string;
+    title_white_icon: string;
     value: string;
 }
 
@@ -157,6 +159,7 @@ type ProjectFAQProps = {
 }
 
 export interface ProjectProps {
+    id: number;
     project_name: string;
     project_location: string;
     project_status: string;

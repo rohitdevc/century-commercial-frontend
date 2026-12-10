@@ -114,3 +114,39 @@ body {
 .blog_content ul {
   @apply list-disc ml-10 flex flex-col gap-5
 }
+
+.project-gallery {
+  @apply overflow-hidden;
+}
+
+.project-gallery .swiper-wrapper {
+  @apply items-center;
+}
+
+.project-gallery .swiper-slide {
+  @apply flex h-[210px] items-center justify-center opacity-70 transition-opacity duration-500;
+}
+
+.project-gallery .swiper-slide .single_slide {
+  @apply relative h-[110px] w-full transition-all duration-500 sm:h-[400px] md:h-[500px];
+}
+
+.project-gallery .swiper-slide-active {
+  @apply opacity-100;
+}
+
+.project-gallery .swiper-slide-active .single_slide {
+  @apply h-[210px] sm:h-[500px] md:h-[600px] shadow-xl;
+}
+
+@media (min-width: 640px) {
+  .project-gallery .swiper-slide {
+    height: 500px;
+  }
+}
+
+@media (min-width: 768px) {
+  .project-gallery .swiper-slide {
+    height: 600px;
+  }
+}

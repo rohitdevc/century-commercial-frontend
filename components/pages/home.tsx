@@ -124,19 +124,19 @@ export default function HomePage({banner, introduction, milestones, blocks, proj
                                     <div className="grid grid-rows-[1fr] opacity-100 transition-all duration-100 ease-out md:grid-rows-[0fr] md:opacity-0 md:group-hover:grid-rows-[1fr] md:group-hover:opacity-100 md:group-focus-within:grid-rows-[1fr] md:group-focus-within:opacity-100">
                                         <div className="overflow-hidden">
                                             <div className="pt-4">
-                                            <div className="flex items-center gap-2 font-corporate-s-regular text-base">
-                                                <FaMapMarkerAlt />
-                                                <span>{project.project_location}</span>
-                                            </div>
+                                                <div className="flex items-center gap-2 font-corporate-s-regular text-base">
+                                                    <FaMapMarkerAlt />
+                                                    <span>{project.project_location}</span>
+                                                </div>
 
-                                            <p className="mt-3 font-corporate-s-regular text-lg leading-6 text-white/90">
-                                                {project.project_tagline}
-                                            </p>
+                                                <p className="mt-3 font-corporate-s-regular text-lg leading-6 text-white/90">
+                                                    {project.project_tagline}
+                                                </p>
 
-                                            <Link href={`/projects/${project.project_url_slug}`} className="mt-5 inline-flex items-center gap-2 font-corporate-s-regular text-base uppercase tracking-[5px] text-white transition-all duration-300 hover:gap-4">
-                                                <LiaArrowRightSolid size={25} />
-                                                Explore
-                                            </Link>
+                                                <Link href={`/projects/${project.project_url_slug}`} className="mt-5 inline-flex items-center gap-2 font-corporate-s-regular text-base uppercase tracking-[5px] text-white transition-all duration-300 hover:gap-4">
+                                                    <LiaArrowRightSolid size={25} />
+                                                    Explore
+                                                </Link>
                                             </div>
                                         </div>
                                     </div>
