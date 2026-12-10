@@ -7,6 +7,7 @@ export interface MetaData {
 export interface Banner {
     banner_image_url: string;
     banner_video_url?: string;
+    banner_mobile_video_url?: string;
 }
 
 export interface TokenResponse {
