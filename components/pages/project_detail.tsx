@@ -2,7 +2,6 @@
 
 import Image from "next/image"
 import { Swiper, SwiperSlide } from 'swiper/react'
-import type { Swiper as SwiperType } from "swiper";
 import { Navigation, Pagination, Autoplay } from "swiper/modules"
 
 import "swiper/css";
@@ -11,22 +10,24 @@ import "swiper/css/pagination";
 
 import { useRef, useState } from "react";
 
-import { FaChevronLeft, FaChevronRight, FaPlus, FaMinus } from "react-icons/fa";
+import { FaChevronLeft, FaChevronRight, FaPlus, FaMinus, FaMapMarkerAlt } from "react-icons/fa";
+import { LiaArrowRightSolid } from "react-icons/lia";
 
 import parser from 'html-react-parser'
 import nl2br from 'nl2br'
 
 import Link from "next/link";
-import { ProjectProps } from "@/types/api";
+import { ProjectListingProps, ProjectProps } from "@/types/api";
 import { BsDownload } from "react-icons/bs";
 import EnquiryPropertyFormHTML from "@/components/common/enquiry-property-form";
 import scrollWithOffset from "@/components/utils/scrollWithOffset";
 
 type Props = {
     project: ProjectProps
+    projects: ProjectListingProps[]
 }
 
-export default function ProjectPage({project}: Props) {
+export default function ProjectPage({project, projects}: Props) {
     const basePath = process.env.NEXT_PUBLIC_PATH!.replace(/\/$/, "");
 
     const enquiryForm = useRef<HTMLDivElement>(null);
@@ -223,7 +224,7 @@ export default function ProjectPage({project}: Props) {
                             },
                         }}
                         className="project-gallery">
-                            {project.gallery_data.map((image, key) => (
+                            {[...project.gallery_data, ...project.gallery_data, ...project.gallery_data].map((image, key) => (
                                 <SwiperSlide key={key}>
                                     <div className="single_slide">
                                         <div className="group relative h-full w-full overflow-hidden">
@@ -426,6 +427,74 @@ export default function ProjectPage({project}: Props) {
                             </div>
                         </div>
                     </div>
+                </div>
+            </section>
+            <section className="w-full py-10 sm:py-12 md:py-15 px-20 flex flex-col gap-10">
+                <h6 className="font-corporate-s-bold text-[#212529] tracking-[5px] uppercase text-2xl">Similar Projects</h6>
+                <div className="mx-auto max-w-[1400px]">
+                    <Swiper
+                    modules={[Autoplay]}
+                    slidesPerView={1}
+                    spaceBetween={20}
+                    speed={5000}
+                    loop
+                    allowTouchMove
+                    autoplay={{
+                        delay: 0,
+                        disableOnInteraction: false,
+                        pauseOnMouseEnter: false,
+                    }}
+                    breakpoints={{
+                        640: {
+                        slidesPerView: 2,
+                        },
+                        768: {
+                        slidesPerView: 3,
+                        }
+                    }}>
+                    {
+                        projects.filter(x => x.project_name != project.project_name).slice(0, 10).map((project, key) => (
+                            <SwiperSlide key={key}>
+                                <Link href={`/projects/${project.project_url_slug}`} className="group relative block aspect-square overflow-hidden bg-gray-200 w-md">
+                                    <Image
+                                    src={project.project_thumbnail_url}
+                                    alt={project.project_name}
+                                    fill
+                                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                                    className="object-cover transition-transform duration-300 group-hover:scale-110"
+                                    />
+
+                                    <div className="absolute inset-0 bg-black/30 transition-colors duration-500 group-hover:bg-black/70" />
+
+                                    <div className="absolute right-5 top-5 bg-[#A7B2BB] px-3 py-2 text-xs text-black font-corporate-s-light tracking-[1px]">{project.project_status}</div>
+
+                                    <div className="absolute inset-0 flex flex-col justify-end p-6 text-white sm:p-8">
+                                        <div className="translate-y-0 transition-transform duration-500 ease-out">
+                                            <h3 className="font-corporate-s-light text-2xl leading-tight tracking-[3px] sm:text-3xl lg:text-xl uppercase">{project.project_name}</h3>
+                                            <div className="overflow-hidden">
+                                                <div className="pt-4">
+                                                    <div className="flex items-center gap-2 font-corporate-s-regular text-base">
+                                                        <FaMapMarkerAlt />
+                                                        <span>{project.project_location}</span>
+                                                    </div>
+
+                                                    <p className="mt-3 font-corporate-s-regular text-lg leading-6 text-white/90">
+                                                        {project.project_tagline}
+                                                    </p>
+
+                                                    <div className="mt-5 inline-flex items-center gap-2 font-corporate-s-bold text-base uppercase tracking-[2px] text-white transition-all duration-300 hover:gap-4">
+                                                        <LiaArrowRightSolid size={25} />
+                                                        Explore
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </Link>
+                            </SwiperSlide>
+                        ))
+                    }
+                    </Swiper>
                 </div>
             </section>
         </main>

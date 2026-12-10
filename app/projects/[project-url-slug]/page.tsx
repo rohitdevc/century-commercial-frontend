@@ -40,9 +40,11 @@ export default async function Page({ params }: PageProps) {
   const { "project-url-slug": project_url_slug } = await params;
 
   const [
-    project
+    project,
+    projects
   ] = await Promise.all([
-    getProject(project_url_slug)
+    getProject(project_url_slug),
+    getProjects(),
   ])
 
   if(!project) {
@@ -52,6 +54,7 @@ export default async function Page({ params }: PageProps) {
   return (
     <ProjectPage
     project={project}
+    projects={projects}
     />
   )
 }

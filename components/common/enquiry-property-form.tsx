@@ -104,7 +104,7 @@ export default function EnquiryPropertyFormHTML({ project }: ProjectEnquiryFormH
             referral_url: window.location.href
           };
 
-          const response = await fetch(basePath + "/api/enquiry-property-form", {
+          const response = await fetch(basePath + "/api/project-enquiry-form", {
             method: "POST",
             body: JSON.stringify(payload),
             headers: {
