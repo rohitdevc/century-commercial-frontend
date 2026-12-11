@@ -31,7 +31,7 @@ export default function EnquiryPopup({
   }, [isOpen, onClose]);
 
   return (
-    <div className={`fixed inset-0 z-20 flex items-center justify-center overflow-y-auto bg-black/75 px-4 py-6 transition-all duration-300 ${isOpen ? 'visible translate-x-0 translate-y-0 opacity-100' : 'invisible translate-x-full translate-y-full opacity-0' }`}
+    <div className={`fixed inset-0 z-25 flex items-center justify-center overflow-y-auto bg-black/75 px-4 py-6 transition-all duration-300 ${isOpen ? 'visible translate-x-0 translate-y-0 opacity-100' : 'invisible translate-x-full translate-y-full opacity-0' }`}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose();

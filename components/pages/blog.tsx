@@ -36,7 +36,7 @@ export default function BlogListingPage({banner, blogs}: Props) {
             <HeroVideo banner={banner} />
             {
                 blogs && blogs.length > 0 && (
-                <section className="w-full px-4 py-16 md:px-8 lg:px-15 xl:px-20">
+                <section className="w-full px-4 py-10 md:px-8 lg:px-15 xl:px-20">
                     <div className="mx-auto flex flex-col max-w-[1400px] gap-8">
                         <div>
                             <h1 className="font-corporate-s-bold text-3xl leading-tight tracking-wide text-black sm:text-4xl">Our Buzzing Newsroom</h1>
@@ -78,7 +78,7 @@ export default function BlogListingPage({banner, blogs}: Props) {
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-8 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-8 sm:gap-8 md:grid-cols-2 xl:grid-cols-3">
                         {filteredPosts.map((blog, key) => (
                             <article
                             key={key}
@@ -132,7 +132,7 @@ export default function BlogListingPage({banner, blogs}: Props) {
                 </section>
             )
             }
-            <section className="w-full px-4 py-16 md:px-8 lg:px-15 xl:px-20">
+            <section className="w-full px-4 py-10 md:px-8 lg:px-15 xl:px-20">
                 <div className="mx-auto flex flex-col max-w-[1400px] gap-8">
                     <div>
                         <h2 className="font-corporate-s-bold text-3xl uppercase leading-tight tracking-wide text-black sm:text-4xl">Media Relations</h2>

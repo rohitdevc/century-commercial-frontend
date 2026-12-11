@@ -17,7 +17,7 @@ export default function Introduction({introduction}: IntroProps) {
     if (!introduction) return null;
     
     return (
-        <section className="w-full bg-white px-5 py-16 sm:px-8 lg:px-16 xl:px-20 lg:py-20">
+        <section className="w-full bg-white px-5 py-10 sm:px-8 lg:px-16 xl:px-20 lg:py-20">
             <div className="mx-auto max-w-[1400px] flex flex-col gap-5">
                 {
                     introduction.introduction_image_url && (

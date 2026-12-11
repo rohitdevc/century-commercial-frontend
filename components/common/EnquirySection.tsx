@@ -15,11 +15,6 @@ export default function EnquirySection() {
                     </div>
                     <div className="w-full animate-[fadeInRight_0.8s_ease-out]">
                         <EnquiryFormHTML bgColour="#2E080D" textColour="#ffffff" />
-                        <div className="mt-7 md:hidden">
-                            <a href="tel:+918044334435" className="flex w-full items-center justify-center border border-[#B22942] px-6 py-3 text-sm uppercase tracking-wider text-[#B22942] transition hover:bg-[#B22942] hover:text-white">
-                                Call Now
-                            </a>
-                        </div>
                     </div>
                 </div>
 

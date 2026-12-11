@@ -5,6 +5,12 @@ import localFont from "next/font/local";
 import Header from "@/components/common/header";
 import Footer from "@/components/common/footer";
 
+import type { Viewport } from "next";
+
+export const viewport: Viewport = {
+  themeColor: "#B22942",
+};
+
 const corporateSLight = localFont({
   src: "../fonts/CorporateS-Light.otf",
   variable: "--font-corporate-s-light",

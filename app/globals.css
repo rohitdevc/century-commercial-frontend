@@ -31,7 +31,7 @@
 }
 
 body {
-  background: var(--primary);
+  background: white;
   color: var(--text);
   font-family: var(--font-corporate-s-light), sans-serif;
 }

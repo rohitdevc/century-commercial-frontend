@@ -34,7 +34,7 @@ export default function Header() {
 
     return (
         <>
-        <header className="fixed left-0 top-0 z-50 w-full bg-[#B22942]/70 px-4 py-5 text-white md:px-8 lg:px-15 xl:px-20">
+        <header className="fixed left-0 top-0 z-20 w-full bg-[#B22942]/70 px-4 py-5 text-white md:px-8 lg:px-15 xl:px-20">
             <div className="mx-auto flex max-w-[1730px] items-center justify-between">
                 <Link href="/" className="relative block w-32 shrink-0 md:w-40 lg:w-48">
                 <Image
@@ -43,7 +43,7 @@ export default function Header() {
                     loading="eager"
                     width={207}
                     height={121}
-                    className="w-[131px] h-[76px]"
+                    className="w-[75px] lg:w-[131px] lg:h-[76px]"
                 />
                 </Link>
 
@@ -61,8 +61,8 @@ export default function Header() {
                 </nav>
 
                 {/* Header Actions */}
-                <div className="flex items-center gap-10">
-                    <button type="button" className="border border-white bg-white px-7 py-1 text-base text-[#B22942] transition-colors hover:bg-transparent hover:text-white md:inline-flex uppercase font-corporate-s-demi cursor-pointer" onClick={() => setIsEnquiryOpen(true)}>Enquire</button>
+                <div className="flex items-center gap-5 lg:gap-10">
+                    <button type="button" className="border border-white bg-white px-5 lg:px-7 py-1 text-sm lg:text-base text-[#B22942] transition-colors hover:bg-transparent hover:text-white uppercase font-corporate-s-demi cursor-pointer" onClick={() => setIsEnquiryOpen(true)}>Enquire</button>
 
                     <button
                         type="button"

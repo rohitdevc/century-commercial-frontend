@@ -15,7 +15,7 @@ export async function generateMetadata({meta_data, banner}: Props): Promise<Meta
     },
 
     other: {
-      "msapplication-TileColor": "#da532c",
+      "msapplication-TileColor": "#B22942",
     },
 
     openGraph: {

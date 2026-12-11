@@ -194,7 +194,14 @@ export default function EnquiryFormHTML({ onClose, bgColour, textColour }: Enqui
             <div className="relative w-full">
                 <textarea name="enquiry_message" placeholder="Message" className={inputClass} onChange={handleEnquiryFormChange} value={enquiryForm.enquiry_message} ref={enquiryMessageRef} style={{backgroundColor: bgColour, color: textColour}}></textarea>
             </div>
-            <button type="submit" className={`bg-[#B22942] px-7 py-2 text-sm uppercase tracking-wider text-white transition hover:bg-[#8f1f35] cursor-pointer font-corporate-s-light`}>Submit</button>
+            <div className="flex gap-5 w-full">
+                <button type="submit" className={`bg-[#B22942] px-7 py-2 text-sm uppercase tracking-wider text-white transition hover:bg-[#8f1f35] cursor-pointer font-corporate-s-light`}>Submit</button>
+                <div className="md:hidden">
+                    <a href="tel:+918044334435" className="flex w-full items-center justify-center border border-[#B22942] px-6 py-3 text-sm uppercase tracking-wider text-[#B22942] transition hover:bg-[#B22942] hover:text-white">
+                        Call Now
+                    </a>
+                </div>
+            </div>
         </form>
         <Loader showLoader={showLoader} />
         </>
